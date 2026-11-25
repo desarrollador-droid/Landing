@@ -393,15 +393,6 @@ export default function Investigacion() {
       borderClass: 'border-[#9506EE]'
     },
     {
-      initials: 'AG',
-      tag: 'ANALISTA DE LABORATORIO',
-      name: 'Angie Gabriela Gonzalez Guzman',
-      profession: 'Médico veterinario',
-      role: 'Control Analítico de Muestras',
-      bgClass: 'bg-[#2B017C]',
-      borderClass: 'border-[#6F2BCC]'
-    },
-    {
       initials: 'DSA',
       tag: 'LÍDER DE ALIANZAS',
       name: 'Diego Edison Sanchez Avila',

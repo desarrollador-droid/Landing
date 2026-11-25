@@ -80,12 +80,10 @@ const teamMembers = [
 
 export default function Conocenos() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [triggerAnim, setTriggerAnim] = useState(false);
   const [userRole, setUserRole] = useState('vet');
-  const autoPlayRef = useRef(null);
-  const isTransitioningRef = useRef(false);
-  const activeIndexRef = useRef(0);
-  activeIndexRef.current = activeIndex;
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef(null);
+  const touchStartY = useRef(null);
 
   useEffect(() => {
     const storedRole = localStorage.getItem('userRole') || 'vet';
@@ -102,45 +100,45 @@ export default function Conocenos() {
     });
   }, []);
 
-  const goToSlide = (nextIndex) => {
-    if (isTransitioningRef.current) return;
-    isTransitioningRef.current = true;
-    setTriggerAnim(true);
-
-    setTimeout(() => {
-      setActiveIndex(nextIndex);
-      setTriggerAnim(false);
-      setTimeout(() => {
-        isTransitioningRef.current = false;
-      }, 350);
-    }, 180);
-  };
-
   const handleNext = () => {
-    goToSlide((activeIndexRef.current + 1) % teamMembers.length);
+    setActiveIndex((prev) => (prev + 1) % teamMembers.length);
   };
 
   const handlePrev = () => {
-    goToSlide((activeIndexRef.current - 1 + teamMembers.length) % teamMembers.length);
+    setActiveIndex((prev) => (prev - 1 + teamMembers.length) % teamMembers.length);
   };
 
-  const startAutoPlay = () => {
-    stopAutoPlay();
-    autoPlayRef.current = setInterval(() => {
-      handleNext();
-    }, 4500);
-  };
-
-  const stopAutoPlay = () => {
-    if (autoPlayRef.current) {
-      clearInterval(autoPlayRef.current);
-    }
-  };
-
+  // Autoplay timer resets on every slide change or pause/resume
   useEffect(() => {
-    startAutoPlay();
-    return () => stopAutoPlay();
-  }, []);
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % teamMembers.length);
+    }, 4500);
+
+    return () => clearInterval(interval);
+  }, [activeIndex, isPaused]);
+
+  const handleTouchStart = (e) => {
+    if (!e.touches || e.touches.length === 0) return;
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null || !e.changedTouches || e.changedTouches.length === 0) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    const deltaY = e.changedTouches[0].clientY - touchStartY.current;
+
+    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      if (deltaX < 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+    touchStartX.current = null;
+    touchStartY.current = null;
+  };
 
   const member = teamMembers[activeIndex];
 
@@ -204,8 +202,10 @@ export default function Conocenos() {
       {/* 2. Nuestro Talento (Staff Slider - Natural Document flow prevents banner clipping) */}
       <section 
         className={`bg-white relative w-full py-8 md:py-12 ${userRole === 'owner' ? 'pt-16' : ''}`}
-        onMouseEnter={stopAutoPlay}
-        onMouseLeave={startAutoPlay}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
       >
         {/* Header Title inside a dark purple bar - Hidden in pet owner flow */}
         {userRole !== 'owner' && (
@@ -220,28 +220,29 @@ export default function Conocenos() {
           {/* Navigation arrows (Prev/Next) on the top-left inside the padding */}
           <div className="absolute top-0 left-6 sm:left-12 md:left-20 lg:left-28 xl:left-36 flex space-x-3.5 z-30">
             <button 
+              type="button"
               onClick={handlePrev}
-              disabled={isTransitioningRef.current}
-              className="w-10 h-10 rounded-full bg-white border border-gray-200 hover:bg-gray-50 flex items-center justify-center text-gray-700 shadow-sm transition-all disabled:opacity-60"
+              className="w-10 h-10 rounded-full bg-white border border-gray-200 hover:bg-purple-50 hover:border-[#6F2BCC] hover:text-[#6F2BCC] active:scale-90 flex items-center justify-center text-gray-700 shadow-sm transition-all cursor-pointer select-none"
               title="Anterior"
+              aria-label="Anterior"
             >
               ❮
             </button>
             <button 
+              type="button"
               onClick={handleNext}
-              disabled={isTransitioningRef.current}
-              className="w-10 h-10 rounded-full bg-white border border-gray-200 hover:bg-gray-50 flex items-center justify-center text-gray-700 shadow-sm transition-all disabled:opacity-60"
+              className="w-10 h-10 rounded-full bg-white border border-gray-200 hover:bg-purple-50 hover:border-[#6F2BCC] hover:text-[#6F2BCC] active:scale-90 flex items-center justify-center text-gray-700 shadow-sm transition-all cursor-pointer select-none"
               title="Siguiente"
+              aria-label="Siguiente"
             >
               ❯
             </button>
           </div>
 
-          {/* Left Side: Text Profile content */}
+          {/* Left Side: Text Profile content with smooth fadeIn on slide switch */}
           <div 
-            className={`flex-1 text-left space-y-6 pt-16 lg:pt-0 z-20 max-w-2xl relative transition-all duration-300 ease-in-out ${
-              triggerAnim ? 'translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
-            }`}
+            key={activeIndex}
+            className="flex-1 text-left space-y-6 pt-14 sm:pt-16 z-20 max-w-2xl relative animate-fadeIn"
           >
             <div className="space-y-2">
               <h3 className="text-4xl sm:text-5xl md:text-[70px] font-black text-[#2B017C] leading-none tracking-tight font-sans">
@@ -263,28 +264,12 @@ export default function Conocenos() {
             <div className="relative flex items-center justify-center w-[280px] h-[280px] sm:w-[380px] sm:h-[380px] md:w-[480px] md:h-[480px] lg:w-[640px] lg:h-[640px] translate-x-12 sm:translate-x-16 lg:translate-x-[180px] z-10 overflow-visible">
               
               {/* Outer grey background circle - perfectly concentric and scales with container */}
-              <div 
-                className={`w-[110%] h-[110%] rounded-full bg-[#E5E7EB] absolute z-0 transition-all duration-300 ease-out ${
-                  triggerAnim ? 'translate-x-[-15px] opacity-40' : 'translate-x-0 opacity-100'
-                }`} 
-              />
+              <div className="w-[110%] h-[110%] rounded-full bg-[#E5E7EB] absolute z-0" />
               
               {/* Three light-grey horizontal pill background capsules connected to the concentric wrapper */}
-              <div 
-                className={`absolute right-[90%] w-[42%] h-[6%] bg-[#E5E7EB] rounded-full top-[25%] z-0 transition-all duration-300 ease-out ${
-                  triggerAnim ? 'translate-x-[-50px] opacity-40' : 'translate-x-0 opacity-100'
-                }`} 
-              />
-              <div 
-                className={`absolute right-[95%] w-[58%] h-[6%] bg-[#E5E7EB] rounded-full top-1/2 -translate-y-1/2 z-0 transition-all duration-300 ease-out ${
-                  triggerAnim ? 'translate-x-[-65px] opacity-40' : 'translate-x-0 opacity-100'
-                }`} 
-              />
-              <div 
-                className={`absolute right-[88%] w-[34%] h-[6%] bg-[#E5E7EB] rounded-full bottom-[25%] z-0 transition-all duration-300 ease-out ${
-                  triggerAnim ? 'translate-x-[-40px] opacity-40' : 'translate-x-0 opacity-100'
-                }`} 
-              />
+              <div className="absolute right-[90%] w-[42%] h-[6%] bg-[#E5E7EB] rounded-full top-[25%] z-0" />
+              <div className="absolute right-[95%] w-[58%] h-[6%] bg-[#E5E7EB] rounded-full top-1/2 -translate-y-1/2 z-0" />
+              <div className="absolute right-[88%] w-[34%] h-[6%] bg-[#E5E7EB] rounded-full bottom-[25%] z-0" />
 
               {/* Concentric Grey backing circle filling the gap completely */}
               <div className="w-[105%] h-[105%] rounded-full bg-[#E5E7EB] absolute z-0" />
