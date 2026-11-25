@@ -278,39 +278,93 @@ export default function Investigacion() {
     }
   };
 
-  // 3. Red de Talento (Page 3 - 15 Talentos OSD en Carrusel)
+  // 3. Red de Talento (Page 3 - 13 Talentos OSD en Carrusel)
   const talentNodes = [
-    {
-      initials: 'LAG',
-      tag: 'COORDINADORA DE INVESTIGACIÓN',
-      name: 'Leidy Alejandra Giraldo',
-      role: 'Coordinación General & Casos',
-      image: '/team/leidy-alejandra.jpg',
-      bgClass: 'bg-[#2B017C]',
-      borderClass: 'border-[#6F2BCC]'
-    },
     {
       initials: 'CM',
       tag: 'DIRECTOR CIENTÍFICO',
-      name: 'Cesar Orlando Muñoz',
+      name: 'César Orlando Muñoz Cadavid',
+      profession: 'Bacteriólogo',
       role: 'Genómica & Traslacional',
       image: 'https://res.cloudinary.com/oiaig120/image/upload/c_crop,g_center,w_0.77,h_0.77/w_320,h_320,c_fill,f_auto,q_auto/osdiagnostic/staff-cesar-orlando.png',
       bgClass: 'bg-[#1A004C]',
       borderClass: 'border-[#2B017C]'
     },
     {
-      initials: 'MPU',
+      initials: 'AS',
       tag: 'ANALISTA DE LABORATORIO',
-      name: 'Maria Paula Urián',
-      role: 'Oncología & Ensayos Clínicos',
-      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_crop,g_center,w_0.77,h_0.77/w_320,h_320,c_fill,f_auto,q_auto/osdiagnostic/staff-maria-paula.png',
+      name: 'Ángela María Sánchez Pamplona',
+      profession: 'Médico veterinario zootecnista',
+      role: 'Bioestadística & Procesamiento',
+      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_crop,g_center,w_0.77,h_0.77/w_320,h_320,c_fill,f_auto,q_auto/osdiagnostic/staff-angela.png',
+      bgClass: 'bg-[#4B109E]',
+      borderClass: 'border-[#7C3AED]'
+    },
+    {
+      initials: 'LAG',
+      tag: 'COORDINADORA DE INVESTIGACIÓN',
+      name: 'Leidy Alejandra Giraldo Martinez',
+      profession: 'Médico veterinario',
+      role: 'Coordinación General & Casos',
+      image: '/team/leidy-alejandra.jpg',
+      bgClass: 'bg-[#2B017C]',
+      borderClass: 'border-[#6F2BCC]'
+    },
+    {
+      initials: 'FGJ',
+      tag: 'ANALISTA DE LABORATORIO',
+      name: 'Farley Adriana Garavito Jaimes',
+      profession: 'Médico veterinario',
+      role: 'Extracción & Ácidos Nucleicos',
+      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_crop,g_center,w_0.77,h_0.77/w_320,h_320,c_fill,f_auto,q_auto/osdiagnostic/staff-farley.png',
+      bgClass: 'bg-[#1A004C]',
+      borderClass: 'border-[#2B017C]'
+    },
+    {
+      initials: 'MHB',
+      tag: 'ANALISTA DE LABORATORIO',
+      name: 'María Helena Bonilla Lagos',
+      profession: 'Médico veterinario',
+      role: 'Dermatología & Perfiles Moleculares',
+      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_thumb,g_face,w_320,h_320,z_0.55,f_auto,q_auto/osdiagnostic/staff-maria-elena-new.jpg',
       bgClass: 'bg-[#6F2BCC]',
       borderClass: 'border-[#9506EE]'
+    },
+    {
+      initials: 'JEL',
+      tag: 'ANALISTA DE LABORATORIO',
+      name: 'Juan Esteban Lamprea Rodríguez',
+      profession: 'Médico veterinario',
+      role: 'Validación de Controles qPCR',
+      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_thumb,g_face,w_320,h_320,z_0.55,f_auto,q_auto/osdiagnostic/staff-juan-esteban-new.jpg',
+      bgClass: 'bg-[#1A004C]',
+      borderClass: 'border-[#2B017C]'
+    },
+    {
+      initials: 'VG',
+      tag: 'GESTORA DE ALIANZAS',
+      name: 'Valentina Gutierrez Barrientos',
+      profession: 'Médico veterinario',
+      role: 'Validación de Datos Clínicos',
+      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_thumb,g_face,w_320,h_320,z_0.55,f_auto,q_auto/osdiagnostic/staff-valentina.png',
+      bgClass: 'bg-[#2B017C]',
+      borderClass: 'border-[#6F2BCC]'
+    },
+    {
+      initials: 'VC',
+      tag: 'COORDINADORA DE ALIANZAS',
+      name: 'Astrid Valentina Castaño Peña',
+      profession: 'Médico veterinario',
+      role: 'Bioensayos & Casos Clínicos',
+      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_thumb,g_face,w_320,h_320,z_0.58,f_auto,q_auto/v1793205178/osdiagnostic/staff-valentina-castano.png',
+      bgClass: 'bg-[#1A004C]',
+      borderClass: 'border-[#2B017C]'
     },
     {
       initials: 'LAM',
       tag: 'ANALISTA DE LABORATORIO',
       name: 'Laura Alexandra Moreno',
+      profession: 'Médico veterinario',
       role: 'Bioestadística & Epidemiología',
       image: '/team/laura-moreno.jpg',
       objectPosition: 'center 20%',
@@ -320,7 +374,8 @@ export default function Investigacion() {
     {
       initials: 'VZ',
       tag: 'LABORATORIO CLÍNICO',
-      name: 'Valentina Zapata',
+      name: 'Valentina Zapata Salazar',
+      profession: 'Ecóloga',
       role: 'Microbiología & Control Analítico',
       image: '/team/valentina-zapata.jpg',
       objectPosition: 'center 20%',
@@ -328,90 +383,29 @@ export default function Investigacion() {
       borderClass: 'border-[#7C3AED]'
     },
     {
-      initials: 'FGJ',
+      initials: 'MPU',
       tag: 'ANALISTA DE LABORATORIO',
-      name: 'Farley Garavito Jaimes',
-      role: 'Extracción & Ácidos Nucleicos',
-      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_crop,g_center,w_0.77,h_0.77/w_320,h_320,c_fill,f_auto,q_auto/osdiagnostic/staff-farley.png',
-      bgClass: 'bg-[#1A004C]',
-      borderClass: 'border-[#2B017C]'
+      name: 'María Paula Urián',
+      profession: 'Médico veterinario',
+      role: 'Oncología & Ensayos Clínicos',
+      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_crop,g_center,w_0.77,h_0.77/w_320,h_320,c_fill,f_auto,q_auto/osdiagnostic/staff-maria-paula.png',
+      bgClass: 'bg-[#6F2BCC]',
+      borderClass: 'border-[#9506EE]'
     },
     {
       initials: 'AG',
       tag: 'ANALISTA DE LABORATORIO',
-      name: 'Anderson González',
+      name: 'Angie Gabriela Gonzalez Guzman',
+      profession: 'Médico veterinario',
       role: 'Control Analítico de Muestras',
-      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_crop,g_center,w_0.77,h_0.77/w_320,h_320,c_fill,f_auto,q_auto/osdiagnostic/staff-anderson.png',
       bgClass: 'bg-[#2B017C]',
       borderClass: 'border-[#6F2BCC]'
-    },
-    {
-      initials: 'FA',
-      tag: 'ANALISTA DE LABORATORIO',
-      name: 'Felipe Amador',
-      role: 'Validación de Ensayos dPCR/qPCR',
-      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_crop,g_center,w_0.77,h_0.77/w_320,h_320,c_fill,f_auto,q_auto/osdiagnostic/staff-felipe.png',
-      bgClass: 'bg-[#6F2BCC]',
-      borderClass: 'border-[#9506EE]'
-    },
-    {
-      initials: 'LVV',
-      tag: 'ANALISTA DE LABORATORIO',
-      name: 'Luna Valentina Viillarraga',
-      role: 'Diagnóstico Microbiológico',
-      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_crop,g_center,w_0.77,h_0.77/w_320,h_320,c_fill,f_auto,q_auto/osdiagnostic/staff-luna.png',
-      bgClass: 'bg-[#4B109E]',
-      borderClass: 'border-[#7C3AED]'
-    },
-    {
-      initials: 'VC',
-      tag: 'COORDINADORA DE ALIANZAS',
-      name: 'Valentina Castaño',
-      role: 'Bioensayos & Casos Clínicos',
-      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_thumb,g_face,w_320,h_320,z_0.58,f_auto,q_auto/v1793205178/osdiagnostic/staff-valentina-castano.png',
-      bgClass: 'bg-[#1A004C]',
-      borderClass: 'border-[#2B017C]'
-    },
-    {
-      initials: 'VG',
-      tag: 'GESTORA DE ALIANZAS',
-      name: 'Valentina Gutierrez',
-      role: 'Validación de Datos Clínicos',
-      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_thumb,g_face,w_320,h_320,z_0.55,f_auto,q_auto/osdiagnostic/staff-valentina.png',
-      bgClass: 'bg-[#2B017C]',
-      borderClass: 'border-[#6F2BCC]'
-    },
-    {
-      initials: 'MHB',
-      tag: 'ANALISTA DE LABORATORIO',
-      name: 'María Helena Bonilla',
-      role: 'Dermatología & Perfiles Moleculares',
-      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_thumb,g_face,w_320,h_320,z_0.55,f_auto,q_auto/osdiagnostic/staff-maria-elena-new.jpg',
-      bgClass: 'bg-[#6F2BCC]',
-      borderClass: 'border-[#9506EE]'
-    },
-    {
-      initials: 'JEL',
-      tag: 'ANALISTA DE LABORATORIO',
-      name: 'Juan Esteban Lamprea',
-      role: 'Validación de Controles qPCR',
-      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_thumb,g_face,w_320,h_320,z_0.55,f_auto,q_auto/osdiagnostic/staff-juan-esteban-new.jpg',
-      bgClass: 'bg-[#1A004C]',
-      borderClass: 'border-[#2B017C]'
-    },
-    {
-      initials: 'AS',
-      tag: 'ANALISTA DE LABORATORIO',
-      name: 'Ángela Sánchez',
-      role: 'Bioestadística & Procesamiento',
-      image: 'https://res.cloudinary.com/oiaig120/image/upload/c_crop,g_center,w_0.77,h_0.77/w_320,h_320,c_fill,f_auto,q_auto/osdiagnostic/staff-angela.png',
-      bgClass: 'bg-[#4B109E]',
-      borderClass: 'border-[#7C3AED]'
     },
     {
       initials: 'DSA',
       tag: 'LÍDER DE ALIANZAS',
-      name: 'Diego Sanchez Àvila',
+      name: 'Diego Edison Sanchez Avila',
+      profession: 'Médico veterinario',
       role: 'Patología & Asesoría Clínica',
       image: 'https://res.cloudinary.com/oiaig120/image/upload/c_thumb,g_face,w_320,h_320,z_0.55,f_auto,q_auto/osdiagnostic/staff-diego.png',
       bgClass: 'bg-[#2B017C]',
@@ -755,6 +749,11 @@ export default function Investigacion() {
                     <h3 className="font-bold text-[#374151] text-sm sm:text-base leading-snug">
                       {node.name}
                     </h3>
+                    {node.profession && (
+                      <p className="text-gray-500 font-light text-xs sm:text-[13px] leading-tight">
+                        {node.profession}
+                      </p>
+                    )}
                   </div>
                 </div>
               ))}
