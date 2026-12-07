@@ -61,7 +61,7 @@ export default function CookieConsent() {
       <div className="rounded-xl border border-gray-100 bg-white p-3.5 shadow-[0_6px_24px_rgba(0,0,0,0.15)]">
         <p className="text-[11px] sm:text-xs text-gray-600 leading-snug">
           <i className="fas fa-cookie-bite text-[#2B017C] mr-1" aria-hidden="true"></i>
-          Usamos cookies (Google Analytics y Google Ads) para analizar el tráfico y mejorar tu
+          Usamos cookies para analizar el tráfico y mejorar tu
           experiencia.{' '}
           <Link to="/politica-de-privacidad" className="font-semibold text-[#2B017C] underline">
             Más información
