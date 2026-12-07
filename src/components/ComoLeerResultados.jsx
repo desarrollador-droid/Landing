@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 // Datos oficiales de los 14 hotspots con redacción técnica y clínica completa en Montserrat (font-sans)
 const HOTSPOTS_DATA = {
@@ -324,6 +324,31 @@ function OsdReportHeader() {
   );
 }
 
+// Botón interactivo integrado sin solapamiento sobre el texto.
+// Definido fuera de ComoLeerResultados para que React no lo vuelva a montar en cada render.
+function HotspotButton({ id, num, className = '', selectedId, onSelect }) {
+  const h = HOTSPOTS_DATA[1].find(item => item.id === id || item.num === num) ||
+            HOTSPOTS_DATA[2].find(item => item.id === id || item.num === num);
+  if (!h) return null;
+  const isSelected = selectedId === h.id;
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(h)}
+      className={`relative group cursor-pointer focus:outline-none flex-shrink-0 inline-flex items-center justify-center ${className}`}
+      title={`Ver explicación: ${h.title}`}
+    >
+      <span className="absolute inset-0 rounded-full bg-[#6F2BCC] opacity-40 animate-ping pointer-events-none"></span>
+      <span className={`relative w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-bold text-xs sm:text-[12px] text-white shadow-md border-2 border-white transition-all duration-200 group-hover:scale-110 font-sans ${
+        isSelected ? 'bg-[#01FADA] text-[#2B017C] ring-2 ring-[#6F2BCC]' : 'bg-[#6F2BCC] hover:bg-[#2B017C]'
+      }`}>
+        {h.num}
+      </span>
+    </button>
+  );
+}
+
 export default function ComoLeerResultados() {
   const [activePage, setActivePage] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -369,7 +394,6 @@ export default function ComoLeerResultados() {
 
   // Escala matemática proporcional adaptativa
   const fitScale = Math.min(1, Math.max(0.32, (containerWidth - 8) / 850));
-  const currentScale = viewMode === 'fit' ? fitScale : zoomLevel;
 
   // Acciones de Zoom interactivo ("Acercar" / "Alejar")
   const handleZoomIn = () => {
@@ -440,29 +464,8 @@ export default function ComoLeerResultados() {
     setSelectedHotspot(prev);
   };
 
-  // Botón interactivo integrado sin solapamiento sobre el texto
-  const HotspotButton = ({ id, num, className = '' }) => {
-    const h = HOTSPOTS_DATA[1].find(item => item.id === id || item.num === num) || 
-              HOTSPOTS_DATA[2].find(item => item.id === id || item.num === num);
-    if (!h) return null;
-    const isSelected = selectedHotspot?.id === h.id;
-
-    return (
-      <button
-        type="button"
-        onClick={() => setSelectedHotspot(h)}
-        className={`relative group cursor-pointer focus:outline-none flex-shrink-0 inline-flex items-center justify-center ${className}`}
-        title={`Ver explicación: ${h.title}`}
-      >
-        <span className="absolute inset-0 rounded-full bg-[#6F2BCC] opacity-40 animate-ping pointer-events-none"></span>
-        <span className={`relative w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-bold text-xs sm:text-[12px] text-white shadow-md border-2 border-white transition-all duration-200 group-hover:scale-110 font-sans ${
-          isSelected ? 'bg-[#01FADA] text-[#2B017C] ring-2 ring-[#6F2BCC]' : 'bg-[#6F2BCC] hover:bg-[#2B017C]'
-        }`}>
-          {h.num}
-        </span>
-      </button>
-    );
-  };
+  // Props comunes para cada botón de hotspot
+  const hotspotProps = { selectedId: selectedHotspot?.id, onSelect: setSelectedHotspot };
 
   return (
     <div className="w-full flex flex-col items-center font-sans">
@@ -671,7 +674,7 @@ export default function ComoLeerResultados() {
               {/* 1. SECCIÓN: Datos del Paciente (Hotspot 1 sin tapar texto) */}
               <div className="flex items-start gap-3 sm:gap-4 mb-4">
                 <div className="pt-0.5">
-                  <HotspotButton id={1} />
+                  <HotspotButton id={1} {...hotspotProps} />
                 </div>
                 <div className="flex-1 grid grid-cols-3 gap-y-2.5 gap-x-4 text-xs sm:text-[13px] font-sans">
                   <div>
@@ -719,7 +722,7 @@ export default function ComoLeerResultados() {
               <div className="py-2 mb-4 space-y-3">
                 {/* Tipo de muestra centrado (Hotspot 2) */}
                 <div className="flex items-center justify-center gap-2.5 pb-1">
-                  <HotspotButton id={2} />
+                  <HotspotButton id={2} {...hotspotProps} />
                   <div className="text-left flex items-baseline gap-2">
                     <strong className="text-gray-950 font-bold text-xs sm:text-sm font-sans">
                       Tipo de muestra:
@@ -733,7 +736,7 @@ export default function ComoLeerResultados() {
                 {/* Análisis y método de ensayo (Hotspot 3) */}
                 <div className="flex items-start gap-3 sm:gap-4">
                   <div className="pt-0.5">
-                    <HotspotButton id={3} />
+                    <HotspotButton id={3} {...hotspotProps} />
                   </div>
                   <div className="flex-1">
                     <strong className="block text-gray-950 font-bold text-[11px] sm:text-[12px] mb-1 font-sans">
@@ -756,7 +759,7 @@ export default function ComoLeerResultados() {
                     <tr className="bg-[#2B017C] text-white" style={{ height: '38px' }}>
                       <th colSpan={4} className="text-center font-bold text-xs sm:text-sm tracking-wider uppercase font-sans border-b-2 border-[#2B017C] py-2 px-3">
                         <div className="flex items-center justify-center gap-2.5">
-                          <HotspotButton id={4} />
+                          <HotspotButton id={4} {...hotspotProps} />
                           <span>HEMOTRÓPICO FELINO BÁSICO</span>
                         </div>
                       </th>
@@ -765,25 +768,25 @@ export default function ComoLeerResultados() {
                     <tr className="bg-[#01FADA] text-[#2B017C] font-bold text-[11px] sm:text-[12px] text-center border-b-2 border-[#2B017C]" style={{ height: '38px' }}>
                       <th className="w-[25%] border-r-2 border-[#2B017C] font-sans font-bold py-1.5 px-1">
                         <div className="flex items-center justify-center gap-1.5">
-                          <HotspotButton id={5} />
+                          <HotspotButton id={5} {...hotspotProps} />
                           <span>Agente</span>
                         </div>
                       </th>
                       <th className="w-[45%] border-r-2 border-[#2B017C] font-sans font-bold py-1.5 px-1">
                         <div className="flex items-center justify-center gap-2">
-                          <HotspotButton id={6} />
+                          <HotspotButton id={6} {...hotspotProps} />
                           <span>Resultado</span>
                         </div>
                       </th>
                       <th className="w-[13%] border-r-2 border-[#2B017C] font-sans font-bold py-1.5 px-1">
                         <div className="flex items-center justify-center gap-1.5">
-                          <HotspotButton id={7} />
+                          <HotspotButton id={7} {...hotspotProps} />
                           <span>Ct</span>
                         </div>
                       </th>
                       <th className="w-[17%] font-sans font-bold py-1.5 px-1">
                         <div className="flex items-center justify-center gap-1.5">
-                          <HotspotButton id={8} />
+                          <HotspotButton id={8} {...hotspotProps} />
                           <span className="text-[10px] sm:text-[11.5px] leading-tight">Cq (copias/μL)</span>
                         </div>
                       </th>
@@ -872,7 +875,7 @@ export default function ComoLeerResultados() {
               {/* 9. SECCIÓN OBSERVACIONES (Arriba de la tabla, con Hotspot 9 sin tapar texto) */}
               <div className="flex items-start gap-3 sm:gap-4 mb-5 text-left font-sans">
                 <div className="pt-0.5">
-                  <HotspotButton id={9} />
+                  <HotspotButton id={9} {...hotspotProps} />
                 </div>
                 <div className="flex-1">
                   <h4 className="font-bold text-xs sm:text-sm text-gray-950 font-sans mb-1.5 uppercase tracking-wide">
@@ -895,7 +898,7 @@ export default function ComoLeerResultados() {
                     <tr className="bg-[#2B017C] text-white" style={{ height: '38px' }}>
                       <th colSpan={3} className="text-center font-bold text-xs sm:text-[13px] tracking-wide uppercase font-sans border-b-2 border-[#2B017C] py-2 px-3">
                         <div className="flex items-center justify-center gap-2.5">
-                          <HotspotButton id={10} />
+                          <HotspotButton id={10} {...hotspotProps} />
                           <span>DATOS DE CONFORMIDAD Y ASEGURAMIENTO Y VALIDEZ DEL RESULTADO</span>
                         </div>
                       </th>
@@ -904,19 +907,19 @@ export default function ComoLeerResultados() {
                     <tr className="bg-[#01FADA] text-[#2B017C] font-bold text-[11px] sm:text-[12px] text-center border-b-2 border-[#2B017C]" style={{ height: '38px' }}>
                       <th className="w-[35%] border-r-2 border-[#2B017C] font-sans font-bold py-1.5 px-2">
                         <div className="flex items-center justify-center gap-2">
-                          <HotspotButton id={11} />
+                          <HotspotButton id={11} {...hotspotProps} />
                           <span>Descripción</span>
                         </div>
                       </th>
                       <th className="w-[35%] border-r-2 border-[#2B017C] font-sans font-bold py-1.5 px-2">
                         <div className="flex items-center justify-center gap-2">
-                          <HotspotButton id={12} />
+                          <HotspotButton id={12} {...hotspotProps} />
                           <span>Resultado</span>
                         </div>
                       </th>
                       <th className="w-[30%] font-sans font-bold py-1.5 px-2">
                         <div className="flex items-center justify-center gap-2">
-                          <HotspotButton id={13} />
+                          <HotspotButton id={13} {...hotspotProps} />
                           <span>Valor de referencia</span>
                         </div>
                       </th>
@@ -960,7 +963,7 @@ export default function ComoLeerResultados() {
               {/* 14. NOTAS AL PIE DE LA TABLA (Pureza espectrofotométrica con Hotspot 14 sin tapar texto) */}
               <div className="flex items-start gap-3 sm:gap-4 mb-4 text-[9px] sm:text-[10px] text-gray-800 leading-snug font-sans">
                 <div className="pt-0.5">
-                  <HotspotButton id={14} />
+                  <HotspotButton id={14} {...hotspotProps} />
                 </div>
                 <div className="flex-1">
                   <p>

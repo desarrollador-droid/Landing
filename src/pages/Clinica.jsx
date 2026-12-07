@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
 
 export default function Clinica() {
   const [activeSlide, setActiveSlide] = useState(0);

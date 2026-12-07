@@ -1,21 +1,10 @@
-import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import articlesData from '../data/all_articles.json';
 
 export default function NoticiaDetalle() {
   const { articleSlug } = useParams();
-  const [email, setEmail] = useState('');
-  const [name, setName] = useState('');
-  const [subscribeStatus, setSubscribeStatus] = useState(null);
 
   const article = articlesData.find(art => art.name === articleSlug) || articlesData[0];
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    setSubscribeStatus('success');
-    setEmail('');
-    setName('');
-  };
 
   // Format date helper
   const formatDate = (dateStr) => {
@@ -29,7 +18,7 @@ export default function NoticiaDetalle() {
   };
 
   let cleanContent = article.content;
-  let leftInfo = null;
+  let leftInfo; // se asigna en todas las ramas del if/else siguiente
 
   // Split content and populate left sidebar based on article ID
   if (article.id === "6371") { // MDR1

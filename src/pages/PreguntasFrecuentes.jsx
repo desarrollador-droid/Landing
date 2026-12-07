@@ -1,5 +1,169 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+
+// Preguntas frecuentes (contenido fijo): fuera del componente para no recrearlo en cada render
+const faqs = [
+  {
+    id: "qpcr-vs-pcr",
+    question: "¿Cuál es la diferencia entre qPCR y PCR?",
+    category: "Metodología",
+    answer: (
+      <div className="space-y-4 text-gray-700 leading-relaxed font-sans text-sm md:text-[15px]">
+        <p>
+          La <strong className="text-[#2B017C] font-bold">PCR convencional (PCR de punto final)</strong> amplifica el ADN blanco y el resultado solo se puede visualizar al final de la reacción, mediante electroforesis en gel de agarosa, lo que ofrece un resultado cualitativo (presencia o ausencia del patógeno).
+        </p>
+        <p>
+          La <strong className="text-[#6F2BCC] font-bold">qPCR (PCR en tiempo real o cuantitativa)</strong> permite monitorear la amplificación en cada ciclo mediante fluorescencia, lo que aporta varias ventajas clave:
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div className="bg-[#f8f9ff] border border-[#6F2BCC]/15 rounded-xl p-3.5 flex items-start space-x-2.5">
+            <span className="text-[#01FADA] bg-[#2B017C] rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
+            <span className="text-xs sm:text-sm text-[#2B017C] font-semibold">Mayor sensibilidad analítica y especificidad con sondas de hidrólisis</span>
+          </div>
+          <div className="bg-[#f8f9ff] border border-[#6F2BCC]/15 rounded-xl p-3.5 flex items-start space-x-2.5">
+            <span className="text-[#01FADA] bg-[#2B017C] rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
+            <span className="text-xs sm:text-sm text-[#2B017C] font-semibold">Resultados cuantitativos precisos (carga del patógeno mediante valor de Ct)</span>
+          </div>
+          <div className="bg-[#f8f9ff] border border-[#6F2BCC]/15 rounded-xl p-3.5 flex items-start space-x-2.5">
+            <span className="text-[#01FADA] bg-[#2B017C] rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
+            <span className="text-xs sm:text-sm text-[#2B017C] font-semibold">Menor riesgo de contaminación cruzada (sin manipulación post-PCR)</span>
+          </div>
+          <div className="bg-[#f8f9ff] border border-[#6F2BCC]/15 rounded-xl p-3.5 flex items-start space-x-2.5">
+            <span className="text-[#01FADA] bg-[#2B017C] rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
+            <span className="text-xs sm:text-sm text-[#2B017C] font-semibold">Menor tiempo de entrega de resultados clínicos</span>
+          </div>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: "tubo-amarillo",
+    question: "¿Puedo usar un tubo de tapa amarilla para una muestra de sangre?",
+    category: "Toma de muestras",
+    answer: (
+      <div className="space-y-4 text-gray-700 leading-relaxed font-sans text-sm md:text-[15px]">
+        <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-xl">
+          <p className="text-red-900 font-bold text-sm">
+            ⛔ No. Los tubos de tapa amarilla son inadecuados para biología molecular.
+          </p>
+          <p className="text-red-800 text-xs sm:text-sm mt-1">
+            Contienen gel separador y activador de coágulo. La coagulación degrada el ADN y ARN, y estos componentes interfieren con la reacción de qPCR e inhiben la amplificación enzimática, generando <strong>falsos negativos</strong> o resultados no válidos.
+          </p>
+        </div>
+        <p>
+          Para muestras de sangre, el tubo indicado es exclusivamente el <strong className="text-[#6F2BCC] font-bold">tubo tapa lila (con EDTA como anticoagulante)</strong>, ya que preserva de manera óptima la integridad del material genético y no interfiere con la reacción.
+        </p>
+      </div>
+    )
+  },
+  {
+    id: "perfil-joe",
+    question: "¿Qué es el perfil Joe?",
+    category: "Paneles OSD",
+    answer: (
+      <div className="space-y-4 text-gray-700 leading-relaxed font-sans text-sm md:text-[15px]">
+        <p>
+          El <strong className="text-[#2B017C] font-bold">Perfil Joe</strong> es un panel diagnóstico molecular integral desarrollado por OSD, diseñado para identificar patógenos sistémicos incluso cuando la carga en sangre periférica es baja o existe secuestro orgánico en riñón, bazo y endotelio.
+        </p>
+        <p className="font-semibold text-[#2B017C] text-xs uppercase tracking-wider">
+          Microorganismos incluidos en el panel:
+        </p>
+        <div className="flex flex-wrap gap-2 pt-0.5">
+          {[
+            "Anaplasma spp.",
+            "Ehrlichia spp.",
+            "Rickettsia spp.",
+            "Wolbachia spp.",
+            "Mycoplasma spp.",
+            "Bartonella spp.",
+            "Hepatozoon spp.",
+            "Babesia spp.",
+            "Toxoplasma gondii",
+            "Dirofilaria immitis",
+            "Dirofilaria repens",
+            "Dirofilaria striata",
+            "Brugia pahangi"
+          ].map((p, idx) => (
+            <span 
+              key={idx}
+              className="bg-white border border-[#6F2BCC]/25 text-[#2B017C] text-xs font-semibold px-3 py-1 rounded-full italic shadow-2xs"
+            >
+              • {p}
+            </span>
+          ))}
+        </div>
+        <p className="pt-2">
+          El perfil se indica para <strong className="text-[#2B017C]">caninos y felinos</strong>, y se solicita el envío de muestra de <strong className="text-[#6F2BCC]">sangre y orina</strong>, con el objetivo de capturar ADN de patógenos filtrado por vía renal (aprovechando que ciertos microorganismos o fragmentos de ADN se eliminan por excreción urinaria). Está pensado para casos donde la muestra de sangre periférica no logra un diagnóstico concluyente, ofreciendo una vía diagnóstica complementaria de máxima sensibilidad.
+        </p>
+      </div>
+    )
+  },
+  {
+    id: "como-recoleccion",
+    question: "¿Cómo solicito la recolección de una muestra?",
+    category: "Operación y Rutas",
+    answer: (
+      <div className="space-y-4 text-gray-700 leading-relaxed font-sans text-sm md:text-[15px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-[#f8f9ff] border border-gray-200 rounded-2xl p-5 space-y-2.5">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#6F2BCC] block">
+              Paso 1: Si aún no eres cliente
+            </span>
+            <p className="text-xs sm:text-sm text-gray-600">
+              Primero debes registrar tu veterinaria en nuestra base institucional:
+            </p>
+            <a 
+              href="https://docs.google.com/forms/d/e/1FAIpQLSeDPoSkLRQm7UiFy2f_U_2f8YE4bU85Ap5QixzMqUvQc-A4pA/viewform"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center text-xs font-bold text-[#6F2BCC] hover:text-[#2B017C] underline pt-1"
+            >
+              👉 Formulario de creación de cliente
+            </a>
+          </div>
+
+          <div className="bg-[#f8f9ff] border border-gray-200 rounded-2xl p-5 space-y-2.5">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#2B017C] block">
+              Paso 2: Si ya eres cliente
+            </span>
+            <p className="text-xs sm:text-sm text-gray-600">
+              Diligencia directamente la solicitud para agendar la ruta logística:
+            </p>
+            <a 
+              href="https://docs.google.com/forms/d/e/1FAIpQLSeDPoSkLRQm7UiFy2f_U_2f8YE4bU85Ap5QixzMqUvQc-A4pA/viewform"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center text-xs font-bold text-[#00bda6] hover:text-[#2B017C] underline pt-1"
+            >
+              👉 Solicitud de recolección de muestra
+            </a>
+          </div>
+        </div>
+        <div className="bg-[#2B017C]/5 border border-[#2B017C]/15 rounded-xl p-4 text-xs sm:text-sm text-[#2B017C]">
+          ⏱️ <strong>Tiempos de entrega:</strong> En <strong>Medellín y Bogotá</strong> los resultados se entregan el mismo día hábil. En otras ciudades del país, el tiempo estimado es de <strong>24 a 48 horas hábiles</strong>.
+        </div>
+      </div>
+    )
+  },
+  {
+    id: "resultados-24h",
+    question: "¿Cómo es posible tener resultados en 24 horas?",
+    category: "Tiempos y Calidad",
+    answer: (
+      <div className="space-y-3 text-gray-700 leading-relaxed font-sans text-sm md:text-[15px]">
+        <p>
+          Contamos con <strong className="text-[#2B017C] font-bold">plataformas automatizadas</strong> que aceleran los tiempos de procesamiento, así como equipos especializados de última generación para qPCR cuantitativa en tiempo real.
+        </p>
+        <p>
+          Adicionalmente, nuestro flujo de trabajo estandarizado y validado en cada etapa analítica nos permite optimizar los tiempos de procesamiento y envío de resultados sin comprometer en ningún momento la máxima rigurosidad y precisión diagnóstica.
+        </p>
+        <p className="text-[#6F2BCC] font-bold text-xs sm:text-sm pt-1">
+          En Medellín y Bogotá nuestra promesa es la entrega el mismo día hábil; a nivel nacional, entre 24 y 48 horas hábiles.
+        </p>
+      </div>
+    )
+  }
+];
 
 export default function PreguntasFrecuentes() {
   const [activeIndex, setActiveIndex] = useState(0); // Open the first item by default for great UX
@@ -14,169 +178,6 @@ export default function PreguntasFrecuentes() {
     message: ''
   });
 
-  const faqs = [
-    {
-      id: "qpcr-vs-pcr",
-      question: "¿Cuál es la diferencia entre qPCR y PCR?",
-      category: "Metodología",
-      answer: (
-        <div className="space-y-4 text-gray-700 leading-relaxed font-sans text-sm md:text-[15px]">
-          <p>
-            La <strong className="text-[#2B017C] font-bold">PCR convencional (PCR de punto final)</strong> amplifica el ADN blanco y el resultado solo se puede visualizar al final de la reacción, mediante electroforesis en gel de agarosa, lo que ofrece un resultado cualitativo (presencia o ausencia del patógeno).
-          </p>
-          <p>
-            La <strong className="text-[#6F2BCC] font-bold">qPCR (PCR en tiempo real o cuantitativa)</strong> permite monitorear la amplificación en cada ciclo mediante fluorescencia, lo que aporta varias ventajas clave:
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div className="bg-[#f8f9ff] border border-[#6F2BCC]/15 rounded-xl p-3.5 flex items-start space-x-2.5">
-              <span className="text-[#01FADA] bg-[#2B017C] rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
-              <span className="text-xs sm:text-sm text-[#2B017C] font-semibold">Mayor sensibilidad analítica y especificidad con sondas de hidrólisis</span>
-            </div>
-            <div className="bg-[#f8f9ff] border border-[#6F2BCC]/15 rounded-xl p-3.5 flex items-start space-x-2.5">
-              <span className="text-[#01FADA] bg-[#2B017C] rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
-              <span className="text-xs sm:text-sm text-[#2B017C] font-semibold">Resultados cuantitativos precisos (carga del patógeno mediante valor de Ct)</span>
-            </div>
-            <div className="bg-[#f8f9ff] border border-[#6F2BCC]/15 rounded-xl p-3.5 flex items-start space-x-2.5">
-              <span className="text-[#01FADA] bg-[#2B017C] rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
-              <span className="text-xs sm:text-sm text-[#2B017C] font-semibold">Menor riesgo de contaminación cruzada (sin manipulación post-PCR)</span>
-            </div>
-            <div className="bg-[#f8f9ff] border border-[#6F2BCC]/15 rounded-xl p-3.5 flex items-start space-x-2.5">
-              <span className="text-[#01FADA] bg-[#2B017C] rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
-              <span className="text-xs sm:text-sm text-[#2B017C] font-semibold">Menor tiempo de entrega de resultados clínicos</span>
-            </div>
-          </div>
-        </div>
-      )
-    },
-    {
-      id: "tubo-amarillo",
-      question: "¿Puedo usar un tubo de tapa amarilla para una muestra de sangre?",
-      category: "Toma de muestras",
-      answer: (
-        <div className="space-y-4 text-gray-700 leading-relaxed font-sans text-sm md:text-[15px]">
-          <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-xl">
-            <p className="text-red-900 font-bold text-sm">
-              ⛔ No. Los tubos de tapa amarilla son inadecuados para biología molecular.
-            </p>
-            <p className="text-red-800 text-xs sm:text-sm mt-1">
-              Contienen gel separador y activador de coágulo. La coagulación degrada el ADN y ARN, y estos componentes interfieren con la reacción de qPCR e inhiben la amplificación enzimática, generando <strong>falsos negativos</strong> o resultados no válidos.
-            </p>
-          </div>
-          <p>
-            Para muestras de sangre, el tubo indicado es exclusivamente el <strong className="text-[#6F2BCC] font-bold">tubo tapa lila (con EDTA como anticoagulante)</strong>, ya que preserva de manera óptima la integridad del material genético y no interfiere con la reacción.
-          </p>
-        </div>
-      )
-    },
-    {
-      id: "perfil-joe",
-      question: "¿Qué es el perfil Joe?",
-      category: "Paneles OSD",
-      answer: (
-        <div className="space-y-4 text-gray-700 leading-relaxed font-sans text-sm md:text-[15px]">
-          <p>
-            El <strong className="text-[#2B017C] font-bold">Perfil Joe</strong> es un panel diagnóstico molecular integral desarrollado por OSD, diseñado para identificar patógenos sistémicos incluso cuando la carga en sangre periférica es baja o existe secuestro orgánico en riñón, bazo y endotelio.
-          </p>
-          <p className="font-semibold text-[#2B017C] text-xs uppercase tracking-wider">
-            Microorganismos incluidos en el panel:
-          </p>
-          <div className="flex flex-wrap gap-2 pt-0.5">
-            {[
-              "Anaplasma spp.",
-              "Ehrlichia spp.",
-              "Rickettsia spp.",
-              "Wolbachia spp.",
-              "Mycoplasma spp.",
-              "Bartonella spp.",
-              "Hepatozoon spp.",
-              "Babesia spp.",
-              "Toxoplasma gondii",
-              "Dirofilaria immitis",
-              "Dirofilaria repens",
-              "Dirofilaria striata",
-              "Brugia pahangi"
-            ].map((p, idx) => (
-              <span 
-                key={idx}
-                className="bg-white border border-[#6F2BCC]/25 text-[#2B017C] text-xs font-semibold px-3 py-1 rounded-full italic shadow-2xs"
-              >
-                • {p}
-              </span>
-            ))}
-          </div>
-          <p className="pt-2">
-            El perfil se indica para <strong className="text-[#2B017C]">caninos y felinos</strong>, y se solicita el envío de muestra de <strong className="text-[#6F2BCC]">sangre y orina</strong>, con el objetivo de capturar ADN de patógenos filtrado por vía renal (aprovechando que ciertos microorganismos o fragmentos de ADN se eliminan por excreción urinaria). Está pensado para casos donde la muestra de sangre periférica no logra un diagnóstico concluyente, ofreciendo una vía diagnóstica complementaria de máxima sensibilidad.
-          </p>
-        </div>
-      )
-    },
-    {
-      id: "como-recoleccion",
-      question: "¿Cómo solicito la recolección de una muestra?",
-      category: "Operación y Rutas",
-      answer: (
-        <div className="space-y-4 text-gray-700 leading-relaxed font-sans text-sm md:text-[15px]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-[#f8f9ff] border border-gray-200 rounded-2xl p-5 space-y-2.5">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#6F2BCC] block">
-                Paso 1: Si aún no eres cliente
-              </span>
-              <p className="text-xs sm:text-sm text-gray-600">
-                Primero debes registrar tu veterinaria en nuestra base institucional:
-              </p>
-              <a 
-                href="https://docs.google.com/forms/d/e/1FAIpQLSeDPoSkLRQm7UiFy2f_U_2f8YE4bU85Ap5QixzMqUvQc-A4pA/viewform"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center text-xs font-bold text-[#6F2BCC] hover:text-[#2B017C] underline pt-1"
-              >
-                👉 Formulario de creación de cliente
-              </a>
-            </div>
-
-            <div className="bg-[#f8f9ff] border border-gray-200 rounded-2xl p-5 space-y-2.5">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#2B017C] block">
-                Paso 2: Si ya eres cliente
-              </span>
-              <p className="text-xs sm:text-sm text-gray-600">
-                Diligencia directamente la solicitud para agendar la ruta logística:
-              </p>
-              <a 
-                href="https://docs.google.com/forms/d/e/1FAIpQLSeDPoSkLRQm7UiFy2f_U_2f8YE4bU85Ap5QixzMqUvQc-A4pA/viewform"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center text-xs font-bold text-[#00bda6] hover:text-[#2B017C] underline pt-1"
-              >
-                👉 Solicitud de recolección de muestra
-              </a>
-            </div>
-          </div>
-          <div className="bg-[#2B017C]/5 border border-[#2B017C]/15 rounded-xl p-4 text-xs sm:text-sm text-[#2B017C]">
-            ⏱️ <strong>Tiempos de entrega:</strong> En <strong>Medellín y Bogotá</strong> los resultados se entregan el mismo día hábil. En otras ciudades del país, el tiempo estimado es de <strong>24 a 48 horas hábiles</strong>.
-          </div>
-        </div>
-      )
-    },
-    {
-      id: "resultados-24h",
-      question: "¿Cómo es posible tener resultados en 24 horas?",
-      category: "Tiempos y Calidad",
-      answer: (
-        <div className="space-y-3 text-gray-700 leading-relaxed font-sans text-sm md:text-[15px]">
-          <p>
-            Contamos con <strong className="text-[#2B017C] font-bold">plataformas automatizadas</strong> que aceleran los tiempos de procesamiento, así como equipos especializados de última generación para qPCR cuantitativa en tiempo real.
-          </p>
-          <p>
-            Adicionalmente, nuestro flujo de trabajo estandarizado y validado en cada etapa analítica nos permite optimizar los tiempos de procesamiento y envío de resultados sin comprometer en ningún momento la máxima rigurosidad y precisión diagnóstica.
-          </p>
-          <p className="text-[#6F2BCC] font-bold text-xs sm:text-sm pt-1">
-            En Medellín y Bogotá nuestra promesa es la entrega el mismo día hábil; a nivel nacional, entre 24 y 48 horas hábiles.
-          </p>
-        </div>
-      )
-    }
-  ];
-
   const filteredFaqs = useMemo(() => {
     if (!searchQuery.trim()) return faqs;
     const q = searchQuery.toLowerCase();
@@ -184,7 +185,7 @@ export default function PreguntasFrecuentes() {
       item.question.toLowerCase().includes(q) ||
       item.category.toLowerCase().includes(q)
     );
-  }, [searchQuery, faqs]);
+  }, [searchQuery]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;

@@ -1,4 +1,3 @@
-import React from 'react';
 
 const PREWRITTEN_MESSAGE = 'Hola, soy médico veterinario y quiero recibir información sobre su portafolio de pruebas diagnósticas y cómo acceder a sus servicios.';
 const DIEGO_WHATSAPP_URL = `https://wa.me/573005143727?text=${encodeURIComponent(PREWRITTEN_MESSAGE)}`;

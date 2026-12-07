@@ -1,43 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { getUserRole, persistForcedRole } from '../lib/userRole';
 
 export default function Header() {
   const location = useLocation();
-  const [userRole, setUserRole] = useState('vet');
+  const userRole = getUserRole(location.pathname);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // Recordar el rol que fija la ruta para las páginas que no fijan ninguno
   useEffect(() => {
-    // Detect user role state based on the current URL pathname
-    if (
-      location.pathname === '/prueba-fecal-para-mascotas' || 
-      location.pathname === '/prueba-fecal-para-mascotas/' ||
-      location.pathname === '/conocenos-propietarios' || 
-      location.pathname === '/conocenos-propietarios/' ||
-      location.pathname === '/test-disbiosis-mascotas' || 
-      location.pathname === '/test-disbiosis-mascotas/' ||
-      location.pathname === '/prueba-microbiota-una-solucion-en-la-salud-animal' ||
-      location.pathname === '/prueba-microbiota-una-solucion-en-la-salud-animal/'
-    ) {
-      localStorage.setItem('userRole', 'owner');
-      setUserRole('owner');
-    } else if (
-      location.pathname === '/' ||
-      location.pathname === '/veterinarios' || 
-      location.pathname === '/veterinarios/' ||
-      location.pathname.startsWith('/clinica') ||
-      location.pathname.startsWith('/biologia-molecular') ||
-      location.pathname.startsWith('/servicios') ||
-      location.pathname.startsWith('/investigacion') ||
-      location.pathname.startsWith('/noticias') ||
-      location.pathname.startsWith('/preguntas-frecuentes') ||
-      location.pathname.startsWith('/contacto')
-    ) {
-      localStorage.setItem('userRole', 'vet');
-      setUserRole('vet');
-    } else {
-      const storedRole = localStorage.getItem('userRole') || 'vet';
-      setUserRole(storedRole);
-    }
+    persistForcedRole(location.pathname);
   }, [location.pathname]);
 
   const isClinica = location.pathname.startsWith('/clinica');

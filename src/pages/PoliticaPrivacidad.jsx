@@ -1,4 +1,3 @@
-import React from 'react';
 import { openCookieSettings } from '../lib/analytics';
 
 export default function PoliticaPrivacidad() {

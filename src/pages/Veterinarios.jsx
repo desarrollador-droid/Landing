@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import FloatingRecoleccionButton from '../components/FloatingRecoleccionButton';
 import FloatingWhatsAppButton from '../components/FloatingWhatsAppButton';
@@ -125,9 +125,11 @@ function InteractiveCapsule() {
 }
 
 function InteractiveChallengeCard({ title, description, index = 0 }) {
-  const [isTriggered, setIsTriggered] = useState(false);
-  const [isSwapped, setIsSwapped] = useState(false);
-  const [isMobileDeployed, setIsMobileDeployed] = useState(false);
+  // Sin IntersectionObserver (navegadores muy antiguos) la tarjeta arranca ya desplegada
+  const noObserver = typeof IntersectionObserver === 'undefined';
+  const [isTriggered, setIsTriggered] = useState(noObserver);
+  const [isSwapped, setIsSwapped] = useState(noObserver);
+  const [isMobileDeployed, setIsMobileDeployed] = useState(noObserver);
   const [showDesc, setShowDesc] = useState(true);
   const [shifts, setShifts] = useState({ titleX: 0, descX: 0, titleY: 0, descY: 0, isMobile: false });
   const cardRef = useRef(null);
@@ -173,13 +175,7 @@ function InteractiveChallengeCard({ title, description, index = 0 }) {
   useEffect(() => {
     if (!cardRef.current) return;
 
-    if (typeof IntersectionObserver === 'undefined') {
-      setIsTriggered(true);
-      setIsSwapped(true);
-      setIsMobileDeployed(true);
-      setShowDesc(true);
-      return;
-    }
+    if (typeof IntersectionObserver === 'undefined') return;
 
     const observer = new IntersectionObserver(
       (entries) => {

@@ -1,19 +1,10 @@
-import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { openCookieSettings } from '../lib/analytics';
+import { getUserRole } from '../lib/userRole';
 
 export default function Footer() {
   const location = useLocation();
-  const [userRole, setUserRole] = useState('vet');
-
-  useEffect(() => {
-    if (location.pathname === '/prueba-fecal-para-mascotas' || location.pathname === '/prueba-fecal-para-mascotas/') {
-      setUserRole('owner');
-    } else {
-      const storedRole = localStorage.getItem('userRole') || 'vet';
-      setUserRole(storedRole);
-    }
-  }, [location.pathname]);
+  const userRole = getUserRole(location.pathname);
 
   if (userRole === 'owner') {
     return null;

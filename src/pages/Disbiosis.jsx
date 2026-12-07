@@ -1,125 +1,144 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 
-export default function Disbiosis() {
-  // Reference limits database for Canines (perro) and Felines (gato) from tables
-  const referenceRanges = {
-    perro: {
-      cachorro: {
-        bacteroides: { min: 3.80, max: 6.57 },
-        bifido: { min: 0.37, max: 3.48 },
-        blautia: { min: 0.06, max: 3.23 },
-        ecoli: { min: 3.11, max: 7.41 },
-        faecali: { min: 1.10, max: 5.27 },
-        fuso: { min: 4.18, max: 6.77 },
-        chiranonis: { min: 0.97, max: 4.52 },
-        strepto: { min: -0.13, max: 2.94 },
-        turi: { min: 0.20, max: 2.67 }
-      },
-      adulto: {
-        bacteroides: { min: 6.15, max: 7.68 },
-        bifido: { min: -0.61, max: 1.93 },
-        blautia: { min: 2.80, max: 5.04 },
-        ecoli: { min: 0.81, max: 4.09 },
-        faecali: { min: 4.23, max: 6.07 },
-        fuso: { min: 5.87, max: 7.44 },
-        chiranonis: { min: 3.47, max: 5.89 },
-        strepto: { min: -0.02, max: 2.97 },
-        turi: { min: 2.82, max: 5.41 }
-      },
-      geronte: {
-        bacteroides: { min: 6.14, max: 7.19 },
-        bifido: { min: -0.07, max: 2.14 },
-        blautia: { min: 3.09, max: 4.51 },
-        ecoli: { min: 2.34, max: 4.56 },
-        faecali: { min: 4.22, max: 6.64 },
-        fuso: { min: 5.89, max: 7.35 },
-        chiranonis: { min: 4.17, max: 5.33 },
-        strepto: { min: 0.34, max: 3.39 },
-        turi: { min: 2.55, max: 5.08 }
-      }
+// Datos de referencia (constantes): definidos fuera del componente para no recrearlos en cada render
+// Reference limits database for Canines (perro) and Felines (gato) from tables
+const referenceRanges = {
+  perro: {
+    cachorro: {
+      bacteroides: { min: 3.80, max: 6.57 },
+      bifido: { min: 0.37, max: 3.48 },
+      blautia: { min: 0.06, max: 3.23 },
+      ecoli: { min: 3.11, max: 7.41 },
+      faecali: { min: 1.10, max: 5.27 },
+      fuso: { min: 4.18, max: 6.77 },
+      chiranonis: { min: 0.97, max: 4.52 },
+      strepto: { min: -0.13, max: 2.94 },
+      turi: { min: 0.20, max: 2.67 }
     },
-    gato: {
-      cachorro: {
-        bacteroides: { min: 5.82, max: 6.81 },
-        bifido: { min: 2.36, max: 4.08 },
-        blautia: { min: 2.23, max: 3.52 },
-        ecoli: { min: -1.33, max: 2.60 },
-        faecali: { min: 4.69, max: 5.97 },
-        fuso: { min: 1.66, max: 5.27 },
-        chiranonis: { min: 2.46, max: 4.44 },
-        strepto: { min: -0.20, max: 1.60 },
-        turi: { min: 0.18, max: 4.34 }
-      },
-      adulto: {
-        bacteroides: { min: 5.96, max: 6.95 },
-        bifido: { min: 2.42, max: 5.11 },
-        blautia: { min: 2.34, max: 4.41 },
-        ecoli: { min: -0.24, max: 2.53 },
-        faecali: { min: 4.16, max: 6.08 },
-        fuso: { min: 2.58, max: 5.65 },
-        chiranonis: { min: 3.25, max: 4.31 },
-        strepto: { min: -0.49, max: 0.69 },
-        turi: { min: 1.65, max: 4.67 }
-      },
-      geronte: {
-        bacteroides: { min: 5.66, max: 6.59 },
-        bifido: { min: 2.69, max: 5.40 },
-        blautia: { min: 2.95, max: 3.60 },
-        ecoli: { min: -0.50, max: 3.03 },
-        faecali: { min: 3.13, max: 5.54 },
-        fuso: { min: 1.69, max: 3.68 },
-        chiranonis: { min: 2.48, max: 4.27 },
-        strepto: { min: 0.18, max: 1.66 },
-        turi: { min: 1.10, max: 4.86 }
-      }
+    adulto: {
+      bacteroides: { min: 6.15, max: 7.68 },
+      bifido: { min: -0.61, max: 1.93 },
+      blautia: { min: 2.80, max: 5.04 },
+      ecoli: { min: 0.81, max: 4.09 },
+      faecali: { min: 4.23, max: 6.07 },
+      fuso: { min: 5.87, max: 7.44 },
+      chiranonis: { min: 3.47, max: 5.89 },
+      strepto: { min: -0.02, max: 2.97 },
+      turi: { min: 2.82, max: 5.41 }
+    },
+    geronte: {
+      bacteroides: { min: 6.14, max: 7.19 },
+      bifido: { min: -0.07, max: 2.14 },
+      blautia: { min: 3.09, max: 4.51 },
+      ecoli: { min: 2.34, max: 4.56 },
+      faecali: { min: 4.22, max: 6.64 },
+      fuso: { min: 5.89, max: 7.35 },
+      chiranonis: { min: 4.17, max: 5.33 },
+      strepto: { min: 0.34, max: 3.39 },
+      turi: { min: 2.55, max: 5.08 }
     }
-  };
+  },
+  gato: {
+    cachorro: {
+      bacteroides: { min: 5.82, max: 6.81 },
+      bifido: { min: 2.36, max: 4.08 },
+      blautia: { min: 2.23, max: 3.52 },
+      ecoli: { min: -1.33, max: 2.60 },
+      faecali: { min: 4.69, max: 5.97 },
+      fuso: { min: 1.66, max: 5.27 },
+      chiranonis: { min: 2.46, max: 4.44 },
+      strepto: { min: -0.20, max: 1.60 },
+      turi: { min: 0.18, max: 4.34 }
+    },
+    adulto: {
+      bacteroides: { min: 5.96, max: 6.95 },
+      bifido: { min: 2.42, max: 5.11 },
+      blautia: { min: 2.34, max: 4.41 },
+      ecoli: { min: -0.24, max: 2.53 },
+      faecali: { min: 4.16, max: 6.08 },
+      fuso: { min: 2.58, max: 5.65 },
+      chiranonis: { min: 3.25, max: 4.31 },
+      strepto: { min: -0.49, max: 0.69 },
+      turi: { min: 1.65, max: 4.67 }
+    },
+    geronte: {
+      bacteroides: { min: 5.66, max: 6.59 },
+      bifido: { min: 2.69, max: 5.40 },
+      blautia: { min: 2.95, max: 3.60 },
+      ecoli: { min: -0.50, max: 3.03 },
+      faecali: { min: 3.13, max: 5.54 },
+      fuso: { min: 1.69, max: 3.68 },
+      chiranonis: { min: 2.48, max: 4.27 },
+      strepto: { min: 0.18, max: 1.66 },
+      turi: { min: 1.10, max: 4.86 }
+    }
+  }
+};
 
-  // Simulator values set to typical normal values in log DNA
-  const [vals, setVals] = useState({
-    chiranonis: 4.75,
-    faecali: 4.50,
-    blautia: 4.76,
-    bifido: 2.38,
-    ecoli: 4.50,
-    strepto: 2.67,
-    bacteroides: 6.71,
-    fuso: 7.09,
-    turi: 3.34
-  });
+const bacterialGroups = [
+  { key: 'bacteroides', name: 'Bacteroides', fullWidth: false },
+  { key: 'bifido', name: 'Bifidobacterium', fullWidth: false },
+  { key: 'blautia', name: 'Blautia', fullWidth: false },
+  { key: 'ecoli', name: 'E._coli', fullWidth: false },
+  { key: 'faecali', name: 'Faecalibacterium', fullWidth: false },
+  { key: 'fuso', name: 'Fusobacterium', fullWidth: false },
+  { key: 'chiranonis', name: 'P._hiranonis', fullWidth: false },
+  { key: 'strepto', name: 'Streptococcus', fullWidth: false },
+  { key: 'turi', name: 'Turicibacter', fullWidth: true }
+];
+
+// Local recommendations for beneficial groups found below range (confidential placeholders)
+const localRecommendations = {
+  chiranonis: {
+    title: "P._hiranonis",
+    desc: "Se detecta deficiencia de P. hiranonis. Esto puede comprometer el metabolismo de ácidos biliares secundarios y favorecer malabsorción. Se sugiere considerar dieta de proteína hidrolizada y soporte probiótico adaptado."
+  },
+  faecali: {
+    title: "Faecalibacterium",
+    desc: "Deficiencia de Faecalibacterium. Este grupo es clave para la síntesis de butirato y el sustento energético de la mucosa del colon. Se sugiere evaluar soporte con prebióticos solubles."
+  },
+  blautia: {
+    title: "Blautia",
+    desc: "Niveles reducidos de Blautia spp. Asociado con menor capacidad de fermentación y disbiosis temprana. Considere fibras funcionales moderadas en la dieta."
+  },
+  bifido: {
+    title: "Bifidobacterium",
+    desc: "Bifidobacterium por debajo del límite ideal. Afecta la modulación inmunológica local. Se sugiere considerar adición de simbióticos específicos."
+  },
+  bacteroides: {
+    title: "Bacteroides",
+    desc: "Bacteroides por debajo del nivel de referencia. Impacta la fermentación primaria de carbohidratos complejos y polisacáridos. Evaluar balance de fibra dietética."
+  }
+};
+
+// Valores de cada grupo bacteriano en el punto medio de su rango de referencia
+function midpointValues(especie, edad) {
+  const limits = referenceRanges[especie][edad];
+  const result = {};
+  for (const key of ['chiranonis', 'faecali', 'blautia', 'bifido', 'ecoli', 'strepto', 'bacteroides', 'fuso', 'turi']) {
+    result[key] = parseFloat(((limits[key].min + limits[key].max) / 2).toFixed(2));
+  }
+  return result;
+}
+
+export default function Disbiosis() {
+  // Valores iniciales: punto medio de los rangos de referencia (perro adulto)
+  const [vals, setVals] = useState(() => midpointValues('perro', 'adulto'));
 
   const [especie, setEspecie] = useState('perro');
   const [edad, setEdad] = useState('adulto');
-  const [codigo, setCodigo] = useState('');
 
-  // React to Especie or Edad change: set values to the middle of their new reference ranges
-  useEffect(() => {
-    const currentLimits = referenceRanges[especie][edad];
-    setVals({
-      chiranonis: parseFloat(((currentLimits.chiranonis.min + currentLimits.chiranonis.max) / 2).toFixed(2)),
-      faecali: parseFloat(((currentLimits.faecali.min + currentLimits.faecali.max) / 2).toFixed(2)),
-      blautia: parseFloat(((currentLimits.blautia.min + currentLimits.blautia.max) / 2).toFixed(2)),
-      bifido: parseFloat(((currentLimits.bifido.min + currentLimits.bifido.max) / 2).toFixed(2)),
-      ecoli: parseFloat(((currentLimits.ecoli.min + currentLimits.ecoli.max) / 2).toFixed(2)),
-      strepto: parseFloat(((currentLimits.strepto.min + currentLimits.strepto.max) / 2).toFixed(2)),
-      bacteroides: parseFloat(((currentLimits.bacteroides.min + currentLimits.bacteroides.max) / 2).toFixed(2)),
-      fuso: parseFloat(((currentLimits.fuso.min + currentLimits.fuso.max) / 2).toFixed(2)),
-      turi: parseFloat(((currentLimits.turi.min + currentLimits.turi.max) / 2).toFixed(2))
-    });
-  }, [especie, edad]);
+  // Al cambiar especie o edad, situar los valores en el punto medio de los nuevos rangos
+  const changeEspecie = (value) => {
+    setEspecie(value);
+    setVals(midpointValues(value, edad));
+  };
+  const changeEdad = (value) => {
+    setEdad(value);
+    setVals(midpointValues(especie, value));
+  };
 
-  const bacterialGroups = [
-    { key: 'bacteroides', name: 'Bacteroides', fullWidth: false },
-    { key: 'bifido', name: 'Bifidobacterium', fullWidth: false },
-    { key: 'blautia', name: 'Blautia', fullWidth: false },
-    { key: 'ecoli', name: 'E._coli', fullWidth: false },
-    { key: 'faecali', name: 'Faecalibacterium', fullWidth: false },
-    { key: 'fuso', name: 'Fusobacterium', fullWidth: false },
-    { key: 'chiranonis', name: 'P._hiranonis', fullWidth: false },
-    { key: 'strepto', name: 'Streptococcus', fullWidth: false },
-    { key: 'turi', name: 'Turicibacter', fullWidth: true }
-  ];
 
   const handleSliderChange = (key, value) => {
     let parsed = parseFloat(value);
@@ -234,29 +253,6 @@ export default function Disbiosis() {
     };
   }, [vals, especie, edad]);
 
-  // Local recommendations for beneficial groups found below range (confidential placeholders)
-  const localRecommendations = {
-    chiranonis: {
-      title: "P._hiranonis",
-      desc: "Se detecta deficiencia de P. hiranonis. Esto puede comprometer el metabolismo de ácidos biliares secundarios y favorecer malabsorción. Se sugiere considerar dieta de proteína hidrolizada y soporte probiótico adaptado."
-    },
-    faecali: {
-      title: "Faecalibacterium",
-      desc: "Deficiencia de Faecalibacterium. Este grupo es clave para la síntesis de butirato y el sustento energético de la mucosa del colon. Se sugiere evaluar soporte con prebióticos solubles."
-    },
-    blautia: {
-      title: "Blautia",
-      desc: "Niveles reducidos de Blautia spp. Asociado con menor capacidad de fermentación y disbiosis temprana. Considere fibras funcionales moderadas en la dieta."
-    },
-    bifido: {
-      title: "Bifidobacterium",
-      desc: "Bifidobacterium por debajo del límite ideal. Afecta la modulación inmunológica local. Se sugiere considerar adición de simbióticos específicos."
-    },
-    bacteroides: {
-      title: "Bacteroides",
-      desc: "Bacteroides por debajo del nivel de referencia. Impacta la fermentación primaria de carbohidratos complejos y polisacáridos. Evaluar balance de fibra dietética."
-    }
-  };
 
   // Evaluate which comensal bacterial groups are low
   const activeRecommendations = useMemo(() => {
@@ -665,7 +661,7 @@ export default function Disbiosis() {
                   <select
                     id="especie-select"
                     value={especie}
-                    onChange={(e) => setEspecie(e.target.value)}
+                    onChange={(e) => changeEspecie(e.target.value)}
                     className="w-full px-4 py-2.5 bg-white border-2 border-[#6F2BCC] rounded-xl outline-none text-sm text-[#2B017C] font-sans font-bold cursor-pointer transition-all focus:border-[#6F2BCC]"
                   >
                     <option value="perro" className="bg-white text-gray-800 font-sans font-medium">Perro</option>
@@ -679,7 +675,7 @@ export default function Disbiosis() {
                   <select
                     id="edad-select"
                     value={edad}
-                    onChange={(e) => setEdad(e.target.value)}
+                    onChange={(e) => changeEdad(e.target.value)}
                     className="w-full px-4 py-2.5 bg-white border-2 border-[#6F2BCC] rounded-xl outline-none text-sm text-[#2B017C] font-sans font-bold cursor-pointer transition-all focus:border-[#6F2BCC]"
                   >
                     <option value="cachorro" className="bg-white text-gray-800 font-sans font-medium">Cachorro</option>

@@ -1,4 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
+import { getUserRole } from '../lib/userRole';
 
 // Exact team roster: strictly laboratory personnel matching the instructions
 const teamMembers = [
@@ -80,15 +82,11 @@ const teamMembers = [
 
 export default function Conocenos() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [userRole, setUserRole] = useState('vet');
+  const { pathname } = useLocation();
+  const userRole = getUserRole(pathname);
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef(null);
   const touchStartY = useRef(null);
-
-  useEffect(() => {
-    const storedRole = localStorage.getItem('userRole') || 'vet';
-    setUserRole(storedRole);
-  }, []);
 
   // Preload all team member images into browser cache to prevent rendering lag
   useEffect(() => {

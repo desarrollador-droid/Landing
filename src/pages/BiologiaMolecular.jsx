@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import biologiaData from '../data/biologia_molecular_data.json';
 import ComoLeerResultados from '../components/ComoLeerResultados';
 
@@ -126,10 +126,15 @@ export default function BiologiaMolecular() {
     });
   }, [allUnifiedItems, selectedCategory, searchTerm]);
 
-  // Reset page index to 0 whenever search or category changes so results start at the very first card
-  useEffect(() => {
+  // Al cambiar la búsqueda o la categoría, volver a la primera tarjeta
+  const updateSearch = (value) => {
+    setSearchTerm(value);
     setCurrentIndex(0);
-  }, [selectedCategory, searchTerm]);
+  };
+  const updateCategory = (value) => {
+    setSelectedCategory(value);
+    setCurrentIndex(0);
+  };
 
   // Carousel navigation logic
   const totalPages = Math.ceil(filteredList.length / itemsPerPage) || 1;
@@ -190,7 +195,7 @@ export default function BiologiaMolecular() {
               type="text"
               placeholder="Escriba el nombre del perfil qPCR"
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => updateSearch(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') {
                   scrollToPerfiles();
@@ -201,7 +206,7 @@ export default function BiologiaMolecular() {
             {searchTerm && (
               <button
                 type="button"
-                onClick={() => setSearchTerm('')}
+                onClick={() => updateSearch('')}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1.5 transition-colors cursor-pointer"
                 title="Borrar búsqueda"
               >
@@ -240,7 +245,7 @@ export default function BiologiaMolecular() {
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => setSelectedCategory('all')}
+                onClick={() => updateCategory('all')}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   selectedCategory === 'all'
                     ? 'bg-[#2B017C] text-white shadow-md'
@@ -252,7 +257,7 @@ export default function BiologiaMolecular() {
               
               <button
                 type="button"
-                onClick={() => setSelectedCategory('perfiles-qpcr')}
+                onClick={() => updateCategory('perfiles-qpcr')}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   selectedCategory === 'perfiles-qpcr'
                     ? 'bg-[#2B017C] text-white shadow-md'
@@ -264,7 +269,7 @@ export default function BiologiaMolecular() {
               
               <button
                 type="button"
-                onClick={() => setSelectedCategory('individuales')}
+                onClick={() => updateCategory('individuales')}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   selectedCategory === 'individuales'
                     ? 'bg-[#6F2BCC] text-white shadow-md'
@@ -276,7 +281,7 @@ export default function BiologiaMolecular() {
               
               <button
                 type="button"
-                onClick={() => setSelectedCategory('ifa')}
+                onClick={() => updateCategory('ifa')}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   selectedCategory === 'ifa'
                     ? 'bg-[#01FADA] text-[#2B017C] shadow-md font-extrabold'
@@ -295,7 +300,7 @@ export default function BiologiaMolecular() {
               <p className="text-base font-semibold">No se encontraron pruebas para "{searchTerm}".</p>
               <button 
                 type="button"
-                onClick={() => { setSearchTerm(''); setSelectedCategory('all'); }}
+                onClick={() => { updateSearch(''); updateCategory('all'); }}
                 className="mt-3 text-[#6F2BCC] font-bold text-xs hover:underline cursor-pointer"
               >
                 Limpiar búsqueda y ver todas las pruebas

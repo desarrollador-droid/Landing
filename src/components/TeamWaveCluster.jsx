@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const STAGE_WIDTH = 1200;
 const STAGE_HEIGHT = 590;
@@ -147,7 +147,8 @@ export default function TeamWaveCluster() {
   const sectionRef = useRef(null);
   const scrollTrackRef = useRef(null);
   const userScrolledRef = useRef(false);
-  const [hasEntered, setHasEntered] = useState(false);
+  // Sin IntersectionObserver (navegadores muy antiguos) se muestra directamente
+  const [hasEntered, setHasEntered] = useState(() => typeof IntersectionObserver === 'undefined');
 
   const centerOnMobile = (smooth = false) => {
     const track = scrollTrackRef.current;
@@ -194,10 +195,7 @@ export default function TeamWaveCluster() {
   }, []);
 
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      setHasEntered(true);
-      return;
-    }
+    if (typeof IntersectionObserver === 'undefined') return;
 
     const node = sectionRef.current;
     if (!node) return;

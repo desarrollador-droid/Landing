@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 
 // Repositorio Oficial OSD: Proyectos, Artículos y Pósters
 const repositoryItems = [
@@ -225,8 +225,8 @@ export default function Investigacion() {
         window.removeEventListener('keydown', handleKeyDown);
       };
     } else {
+      // El zoom ya se reinicia en cada lugar que cierra el visor
       document.body.style.overflow = '';
-      setIsPosterZoomed(false);
     }
   }, [lightboxImage]);
   
@@ -245,23 +245,26 @@ export default function Investigacion() {
   }));
 
   // Carousel autoplay
-  useEffect(() => {
-    startAutoPlay();
-    return () => stopAutoPlay();
-  }, [activeSlide]);
+  const heroSlideCount = heroSlides.length;
 
-  const startAutoPlay = () => {
-    stopAutoPlay();
-    autoPlayRef.current = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 3800);
-  };
-
-  const stopAutoPlay = () => {
+  const stopAutoPlay = useCallback(() => {
     if (autoPlayRef.current) {
       clearInterval(autoPlayRef.current);
     }
-  };
+  }, []);
+
+  const startAutoPlay = useCallback(() => {
+    stopAutoPlay();
+    autoPlayRef.current = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroSlideCount);
+    }, 3800);
+  }, [stopAutoPlay, heroSlideCount]);
+
+  // Reinicia el temporizador cada vez que cambia la diapositiva (también al navegar a mano)
+  useEffect(() => {
+    startAutoPlay();
+    return () => stopAutoPlay();
+  }, [activeSlide, startAutoPlay, stopAutoPlay]);
 
   const handlePrevSlide = () => {
     setActiveSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
@@ -406,23 +409,24 @@ export default function Investigacion() {
 
   const maxTalentIndex = Math.max(0, talentNodes.length - 1);
 
-  const startTalentAutoPlay = () => {
+  const stopTalentAutoPlay = useCallback(() => {
+    if (talentAutoPlayRef.current) {
+      clearInterval(talentAutoPlayRef.current);
+    }
+  }, []);
+
+  const startTalentAutoPlay = useCallback(() => {
     stopTalentAutoPlay();
     talentAutoPlayRef.current = setInterval(() => {
       setTalentIndex((prev) => (prev < maxTalentIndex ? prev + 1 : 0));
     }, 3500);
-  };
+  }, [stopTalentAutoPlay, maxTalentIndex]);
 
-  const stopTalentAutoPlay = () => {
-    if (talentAutoPlayRef.current) {
-      clearInterval(talentAutoPlayRef.current);
-    }
-  };
-
+  // Reinicia el temporizador cada vez que cambia el talento visible
   useEffect(() => {
     startTalentAutoPlay();
     return () => stopTalentAutoPlay();
-  }, [talentIndex]);
+  }, [talentIndex, startTalentAutoPlay, stopTalentAutoPlay]);
 
   const handlePrevTalent = () => {
     setTalentIndex((prev) => (prev > 0 ? prev - 1 : maxTalentIndex));

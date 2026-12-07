@@ -1,7 +1,9 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { getUserRole } from '../lib/userRole';
 
 export default function Aprende() {
+  const { pathname } = useLocation();
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -130,12 +132,7 @@ export default function Aprende() {
     setMouseOffset({ x: 0, y: 0 });
   };
 
-  const [userRole, setUserRole] = useState('vet');
-
-  useEffect(() => {
-    const storedRole = localStorage.getItem('userRole') || 'vet';
-    setUserRole(storedRole);
-  }, []);
+  const userRole = getUserRole(pathname);
 
   const profiles = userRole === 'owner' ? [
     {

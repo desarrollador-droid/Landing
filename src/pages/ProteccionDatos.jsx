@@ -1,4 +1,3 @@
-import React from 'react';
 
 export default function ProteccionDatos() {
   const pdfUrl = "/Manual-del-tratamiento-y-proteccion-de-datos-personales.pdf";
