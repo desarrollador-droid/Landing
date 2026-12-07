@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import LandingPage from './LandingPage';
 import SEOManager from './components/SEOManager';
+import CookieConsent from './components/CookieConsent';
 import './index.css';
 
 // Lazy-loaded route views for optimal bundle splitting and First Contentful Paint
@@ -64,6 +65,7 @@ function App() {
     <Router>
       <ScrollToTop />
       <SEOManager />
+      <CookieConsent />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* 1. INICIO / HOME DIRECTO */}

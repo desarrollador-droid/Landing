@@ -2,6 +2,41 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+
+    <!-- Consent Mode v2: debe ejecutarse ANTES de Google Tag Manager.
+         Por defecto todo se deniega hasta que el usuario acepta en el banner
+         (src/components/CookieConsent.jsx). GA4, Google Ads y Meta se configuran en GTM. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var c = null;
+        try { c = JSON.parse(localStorage.getItem('osd_cookie_consent')); } catch (e) {}
+        // Misma regla que src/lib/analytics.js: versión 1 y vigencia de 12 meses
+        if (!c || c.version !== 1 || !c.date || Date.now() - c.date > 31536000000) c = null;
+        var a = c && c.analytics ? 'granted' : 'denied';
+        var m = c && c.marketing ? 'granted' : 'denied';
+        gtag('consent', 'default', {
+          analytics_storage: a,
+          ad_storage: m,
+          ad_user_data: m,
+          ad_personalization: m,
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+        gtag('set', 'ads_data_redaction', true);
+      })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5DM52LBK');</script>
+    <!-- End Google Tag Manager -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
     <title>On Site Diagnostic | Laboratorio de Biología Molecular Veterinaria</title>
     <meta
@@ -62,10 +97,14 @@
       ]
     }
     </script>
-    <script type="module" crossorigin src="/assets/index-CZ7WRQA7.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Des9t7vF.css">
+    <script type="module" crossorigin src="/assets/index-A6AlJ5XC.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-XL3W_SIO.css">
   </head>
   <body class="bg-white text-gray-800 antialiased">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5DM52LBK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
   </body>
 </html>

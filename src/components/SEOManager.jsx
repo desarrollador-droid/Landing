@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { trackPageView } from '../lib/analytics';
 
 const profileTitles = {
   'perfil-joe': 'El Perfil Joe - Panel Molecular Completo',
@@ -267,6 +268,9 @@ export default function SEOManager() {
       }
       const canonicalUrl = `https://osdiagnostic.com${cleanPath === '/' ? '/' : cleanPath + '/'}`;
       canonicalTag.setAttribute('href', canonicalUrl);
+
+      // 5. Google Analytics: página vista con el título ya actualizado
+      trackPageView(finalTitle, cleanPath);
     };
 
     if (cleanPath === '/conocenos' && currentRole === 'owner') {

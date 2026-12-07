@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { openCookieSettings } from '../lib/analytics';
 
 export default function Footer() {
   const location = useLocation();
@@ -62,6 +63,7 @@ export default function Footer() {
               <li><Link to="/proteccion-de-datos" className="hover:text-osd-purple transition-colors">Protección de datos</Link></li>
               <li><Link to="/politica-de-privacidad" className="hover:text-osd-purple transition-colors">Política de privacidad</Link></li>
               <li><Link to="/pqr-s" className="hover:text-osd-purple transition-colors">Reclamos / quejas (PQR'S)</Link></li>
+              <li><button type="button" onClick={openCookieSettings} className="text-left hover:text-osd-purple transition-colors cursor-pointer">Configurar cookies</button></li>
               <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSeDPoSkLRQm7UiFy2f_U_2f8YE4bU85Ap5QixzMqUvQc-A4pA/viewform" target="_blank" rel="noreferrer" className="hover:text-osd-purple transition-colors">Formulario de recolección</a></li>
               <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSff0Q7GNlJolP0GB0gXlgCJOFMZRW8w17Ikw1HWNB7yD8IYYw/viewform" target="_blank" rel="noreferrer" className="hover:text-osd-purple transition-colors">Creación de clientes</a></li>
             </ul>
