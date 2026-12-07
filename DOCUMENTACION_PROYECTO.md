@@ -178,25 +178,53 @@ Atendiendo las directrices de optimización de flujo y estética visual:
 
 ## 6. REGISTRO DE ARCHIVOS CLAVE DEL PROYECTO
 
-- **Configuración y Enrutamiento**:
-  - [`src/App.jsx`](file:///C:/Users/isis4/.gemini/antigravity/scratch/Landing/src/App.jsx) - Rutas canónicas, Home directo y redirecciones.
-  - [`src/index.css`](file:///C:/Users/isis4/.gemini/antigravity/scratch/Landing/src/index.css) - Reglas globales y Tailwind.
-- **Componentes Principales**:
-  - [`src/components/FloatingRecoleccionButton.jsx`](file:///C:/Users/isis4/.gemini/antigravity/scratch/Landing/src/components/FloatingRecoleccionButton.jsx) - Dock flotante inferior estético para solicitud de recolección de muestras.
-  - [`src/components/Header.jsx`](file:///C:/Users/isis4/.gemini/antigravity/scratch/Landing/src/components/Header.jsx) - Navegación global, selector dinámico de rol y enlaces actualizados al Home.
-  - [`src/components/Veterinarios.jsx`](file:///C:/Users/isis4/.gemini/antigravity/scratch/Landing/src/components/Veterinarios.jsx) - Vista principal / Home con integración de recolección.
-  - [`src/components/PruebaFecal.jsx`](file:///C:/Users/isis4/.gemini/antigravity/scratch/Landing/src/components/PruebaFecal.jsx) - Vista de propietarios preservada intacta.
-  - [`src/components/Clinica.jsx`](file:///C:/Users/isis4/.gemini/antigravity/scratch/Landing/src/components/Clinica.jsx) - Landing page clínica y scrollytelling.
-  - [`src/components/Disbiosis.jsx`](file:///C:/Users/isis4/.gemini/antigravity/scratch/Landing/src/components/Disbiosis.jsx) - Calculadora matemática del índice de disbiosis.
-  - [`src/components/ComoLeerResultados.jsx`](file:///C:/Users/isis4/.gemini/antigravity/scratch/Landing/src/components/ComoLeerResultados.jsx) - Visor interactivo de reportes con hotspots.
-  - [`src/components/BiologiaMolecular.jsx`](file:///C:/Users/isis4/.gemini/antigravity/scratch/Landing/src/components/BiologiaMolecular.jsx) - Catálogo técnico y filtros qPCR.
-  - [`src/components/SEOManager.jsx`](file:///C:/Users/isis4/.gemini/antigravity/scratch/Landing/src/components/SEOManager.jsx) - Gestión dinámica de metadatos.
-  - [`src/components/Footer.jsx`](file:///C:/Users/isis4/.gemini/antigravity/scratch/Landing/src/components/Footer.jsx) - Pie de página institucional y enlaces de navegación rápida.
-- **Datos y Activos**:
+### 6.1. Estructura de carpetas
+
+```
+src/
+  main.jsx            Punto de entrada (monta App y la medición de clics de contacto)
+  App.jsx             Rutas canónicas, Home directo y redirecciones históricas
+  index.css           Reglas globales y Tailwind
+  pages/              Una página por ruta (Veterinarios, Clinica, Contacto, Disbiosis…)
+  components/         Piezas reutilizables (Header, Footer, SEOManager, banner de cookies, botones flotantes…)
+  data/               Contenido en JSON (artículos, catálogo qPCR)
+  lib/                Utilidades sin interfaz (analytics.js: Tag Manager y consentimiento)
+public/               Archivos servidos tal cual (imágenes, favicon, sitemap.xml, robots.txt, .htaccess)
+dist/                 Compilación de producción (se sube a cPanel; ver .cpanel.yml)
+scripts/qa_audit.js   Auditoría previa al despliegue (npm run qa)
+```
+
+**Regla práctica:** si el archivo corresponde a una URL del sitio, va en `pages/`; si se reutiliza dentro de varias páginas o en el layout, va en `components/`; si es contenido editable sin lógica, va en `data/`.
+
+**Rutas:** React Router 7 trata `/ruta` y `/ruta/` como la misma URL, así que cada ruta se declara una sola vez en `App.jsx`.
+
+### 6.2. Archivos principales
+
+- **Configuración y enrutamiento**:
+  - [`src/App.jsx`](src/App.jsx) - Rutas canónicas, Home directo y redirecciones.
+  - [`src/index.css`](src/index.css) - Reglas globales y Tailwind.
+- **Páginas** (`src/pages/`):
+  - [`Veterinarios.jsx`](src/pages/Veterinarios.jsx) - Vista principal / Home con integración de recolección.
+  - [`PruebaFecal.jsx`](src/pages/PruebaFecal.jsx) - Vista de propietarios.
+  - [`Clinica.jsx`](src/pages/Clinica.jsx) - Landing page clínica y scrollytelling.
+  - [`Disbiosis.jsx`](src/pages/Disbiosis.jsx) - Calculadora matemática del índice de disbiosis.
+  - [`BiologiaMolecular.jsx`](src/pages/BiologiaMolecular.jsx) - Catálogo técnico y filtros qPCR.
+  - [`LandingPage.jsx`](src/pages/LandingPage.jsx) - Página histórica de selección de perfil (`/bienvenida`).
+- **Componentes** (`src/components/`):
+  - [`Header.jsx`](src/components/Header.jsx) - Navegación global, selector dinámico de rol y enlaces al Home.
+  - [`Footer.jsx`](src/components/Footer.jsx) - Pie de página institucional y navegación rápida.
+  - [`SEOManager.jsx`](src/components/SEOManager.jsx) - Metadatos dinámicos por ruta y envío de páginas vistas a Tag Manager.
+  - [`CookieConsent.jsx`](src/components/CookieConsent.jsx) - Banner de consentimiento de cookies (Consent Mode v2).
+  - [`ComoLeerResultados.jsx`](src/components/ComoLeerResultados.jsx) - Visor interactivo de reportes con hotspots (usado en Biología Molecular).
+  - [`FloatingRecoleccionButton.jsx`](src/components/FloatingRecoleccionButton.jsx) - Dock flotante para solicitud de recolección de muestras.
+  - [`FloatingWhatsAppButton.jsx`](src/components/FloatingWhatsAppButton.jsx) - Botón flotante de WhatsApp.
+- **Medición**:
+  - [`src/lib/analytics.js`](src/lib/analytics.js) - Eventos al dataLayer de Google Tag Manager (`GTM-5DM52LBK`) y gestión del consentimiento.
+- **Datos y activos**:
   - `public/images/bacterias-clinica-purple.png` - Vector en alta definición de microorganismos morados.
   - `public/images/bacterias-clinica-cyan.png` - Vector en alta definición de microorganismos cian.
-  - `src/assets/all_articles.json` - Base de datos de artículos y publicaciones científicas.
-  - `src/assets/biologia_molecular_data.json` - Catálogo completo de analitos y parámetros qPCR.
+  - [`src/data/all_articles.json`](src/data/all_articles.json) - Base de datos de artículos y publicaciones científicas.
+  - [`src/data/biologia_molecular_data.json`](src/data/biologia_molecular_data.json) - Catálogo completo de analitos y parámetros qPCR.
 
 ---
 *Informe generado para el equipo directivo y técnico de On Site Diagnostic (OSD).*

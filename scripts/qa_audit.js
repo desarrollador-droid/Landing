@@ -73,22 +73,22 @@ if (fs.existsSync(htaccessPath)) {
 console.log('\n3. Verificando endpoints y correos oficiales en formularios...');
 const formsCheck = [
   {
-    file: 'src/components/Contacto.jsx',
+    file: 'src/pages/Contacto.jsx',
     expectedEmail: 'lideralianzas@osdiagnostic.com',
     label: 'Contacto general'
   },
   {
-    file: 'src/components/Pqrs.jsx',
+    file: 'src/pages/Pqrs.jsx',
     expectedEmail: 'gestionhumana@osdiagnostic.com',
     label: 'PQR\'S Reclamos'
   },
   {
-    file: 'src/components/Investigacion.jsx',
+    file: 'src/pages/Investigacion.jsx',
     expectedEmail: 'investigacion@osdiagnostic.com',
     label: 'Registra tu caso (Investigación)'
   },
   {
-    file: 'src/components/PreguntasFrecuentes.jsx',
+    file: 'src/pages/PreguntasFrecuentes.jsx',
     expectedEmail: 'publicidad@osdiagnostic.com',
     label: 'Preguntas Frecuentes FAQ'
   }
@@ -109,8 +109,8 @@ formsCheck.forEach(({ file, expectedEmail, label }) => {
 // 4. VERIFICACIÓN DE LÍNEAS DE WHATSAPP OFICIALES
 // -------------------------------------------------------------
 console.log('\n4. Verificando línea oficial de atención WhatsApp...');
-const contactComponent = fs.readFileSync(path.join(rootDir, 'src/components/Contacto.jsx'), 'utf8');
-const faqComponent = fs.readFileSync(path.join(rootDir, 'src/components/PreguntasFrecuentes.jsx'), 'utf8');
+const contactComponent = fs.readFileSync(path.join(rootDir, 'src/pages/Contacto.jsx'), 'utf8');
+const faqComponent = fs.readFileSync(path.join(rootDir, 'src/pages/PreguntasFrecuentes.jsx'), 'utf8');
 assert(contactComponent.includes('3005143727') || contactComponent.includes('300 5143727'), 'Línea 300 5143727 presente en Contacto.jsx');
 assert(faqComponent.includes('3005143727') || faqComponent.includes('300 5143727'), 'Línea 300 5143727 presente en PreguntasFrecuentes.jsx');
 

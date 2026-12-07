@@ -283,7 +283,7 @@ export default function SEOManager() {
       applyMetaTags(targetTitle, targetDescription);
     } else if (cleanPath.startsWith('/noticias-veterinarias/')) {
       const slug = cleanPath.replace('/noticias-veterinarias/', '');
-      import('../assets/all_articles.json').then((mod) => {
+      import('../data/all_articles.json').then((mod) => {
         const articlesData = mod.default || mod;
         const article = articlesData.find(a => a.name === slug);
         if (article) {

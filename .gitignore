@@ -12,6 +12,10 @@ node_modules
 dist-ssr
 *.local
 
+# Variables de entorno (pueden contener claves)
+.env
+.env.*
+
 # Temporary and scratch files
 scratch/
 scratch_*
