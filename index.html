@@ -4,8 +4,9 @@
     <meta charset="UTF-8" />
 
     <!-- Consent Mode v2: debe ejecutarse ANTES de Google Tag Manager.
-         Por defecto todo se deniega hasta que el usuario acepta en el banner
-         (src/components/CookieConsent.jsx). GA4, Google Ads y Meta se configuran en GTM. -->
+         Analítica (GA4): concedida por defecto; se desactiva si el usuario la rechaza en el banner.
+         Publicidad (Google Ads, Meta): denegada hasta que el usuario la acepta.
+         Banner: src/components/CookieConsent.jsx. GA4, Google Ads y Meta se configuran en GTM. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -14,7 +15,7 @@
         try { c = JSON.parse(localStorage.getItem('osd_cookie_consent')); } catch (e) {}
         // Misma regla que src/lib/analytics.js: versión 1 y vigencia de 12 meses
         if (!c || c.version !== 1 || !c.date || Date.now() - c.date > 31536000000) c = null;
-        var a = c && c.analytics ? 'granted' : 'denied';
+        var a = c && !c.analytics ? 'denied' : 'granted';
         var m = c && c.marketing ? 'granted' : 'denied';
         gtag('consent', 'default', {
           analytics_storage: a,

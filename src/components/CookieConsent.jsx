@@ -61,8 +61,8 @@ export default function CookieConsent() {
       <div className="rounded-xl border border-gray-100 bg-white p-3.5 shadow-[0_6px_24px_rgba(0,0,0,0.15)]">
         <p className="text-[11px] sm:text-xs text-gray-600 leading-snug">
           <i className="fas fa-cookie-bite text-[#2B017C] mr-1" aria-hidden="true"></i>
-          Usamos cookies para analizar el tráfico y mejorar tu
-          experiencia.{' '}
+          Usamos cookies de analítica para mejorar el sitio; las de
+          publicidad solo con tu permiso.{' '}
           <Link to="/politica-de-privacidad" className="font-semibold text-[#2B017C] underline">
             Más información
           </Link>
@@ -82,7 +82,7 @@ export default function CookieConsent() {
             </div>
             <div className="flex items-center justify-between gap-3">
               <label htmlFor="cookie-marketing" className="text-[11px] font-bold text-gray-700 cursor-pointer">
-                Publicidad <span className="font-normal text-gray-500">(Google Ads)</span>
+                Publicidad <span className="font-normal text-gray-500">(Google Ads y Meta)</span>
               </label>
               <Toggle id="cookie-marketing" checked={marketing} onChange={setMarketing} />
             </div>
